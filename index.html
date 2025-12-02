@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Down Town Plus - Unnao Cafe</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 10px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+        .logo img {
+            width: 70px;
+            height: 70px;
+            margin-right: 10px;
+            border-radius: 0%;
+            #animation: spin 5s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav ul li {
+            margin-left: 30px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #ff6b6b;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: url('https://raw.githubusercontent.com/Shauryac0/DownTownPlus/refs/heads/main/bg.png') no-repeat center center/cover;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            animation: fadeInUp 2s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        .btn {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: background 0.3s, transform 0.3s;
+        }
+        .btn:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+        }
+
+        /* Menu Section */
+        .menu {
+            padding: 100px 0;
+            background: white;
+        }
+        .menu h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #333;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .menu-item {
+            background: #f9f9f9;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: slideIn 1s ease-out forwards;
+            opacity: 0;
+        }
+        .menu-item:nth-child(1) { animation-delay: 0.1s; }
+        .menu-item:nth-child(2) { animation-delay: 0.2s; }
+        .menu-item:nth-child(3) { animation-delay: 0.3s; }
+        .menu-item:nth-child(4) { animation-delay: 0.4s; }
+        .menu-item:nth-child(5) { animation-delay: 0.5s; }
+        .menu-item:nth-child(6) { animation-delay: 0.6s; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .menu-item-content {
+            padding: 20px;
+        }
+        .menu-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .menu-item p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .menu-item .price {
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: #f5f7fa;
+        }
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .about-text {
+            flex: 1;
+            padding-right: 50px;
+        }
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+        .about-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+            animation: bounceIn 2s ease-out;
+        }
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: white;
+        }
+        .contact h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+        .contact-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .contact-item {
+            text-align: center;
+            margin: 20px;
+        }
+        .contact-item i {
+            font-size: 2rem;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+        .contact-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .contact-item p {
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .about-content { flex-direction: column; }
+            .about-text { padding-right: 0; margin-bottom: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <img src="https://raw.githubusercontent.com/Shauryac0/DownTownPlus/refs/heads/main/logo-removebg-preview.png" alt="Down Town Plus Logo">
+                Down Town Plus
+            </div>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Down Town Plus</h1>
+            <p>Experience the finest cafe vibes in Unnao. Fresh brews, delicious bites, and a cozy atmosphere.</p>
+            <a href="#menu" class="btn">Explore Menu</a>
+        </div>
+    </section>
+
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2>Our Featured Menu</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="https://raw.githubusercontent.com/Shauryac0/DownTownPlus/refs/heads/main/pizza.png" alt="Cappuccino">
+                    <div class="menu-item-content">
+                        <h3>Double Toppings Pizza Combo</h3>
+                        <p>Onion Tomato Pizza+Capsicum Tomato Pizza+Onion Capsicum Pizza+Onion Paneer Pizza [All 7 inches].</p>
+                        <div class="price">₹410</div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="https://raw.githubusercontent.com/Shauryac0/DownTownPlus/refs/heads/main/paneerman.png" alt="Grilled Cheese Sandwich">
+                    <div class="menu-item-content">
+                        <h3>Paneer Manchurian Gravy</h3>
+                        <p>Delecious paneer between tasty gravy, perfect comfort food.</p>
+                        <div class="price">₹120</div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="https://raw.githubusercontent.com/Shauryac0/DownTownPlus/refs/heads/main/spicyman.png" alt="Chocolate Cake">
+                    <div class="menu-item-content">
+                        <h3>Spicy Manchurian Fried Rice</h3>
+                        <p>Want some spicy tadka? This is best for you.</p>
+                        <div class="price">₹130</div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="https://raw.githubusercontent.com/Shauryac0/DownTownPlus/refs/heads/main/noodle.png" alt="Iced Coffee">
+                    <div class="menu-item-content">
+                        <h3>Schezwan Noodles</h3>
+                        <p>Spicy Noodles with Schezwan ka tadka.</p>
+                        <div class="price">₹130</div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="https://raw.githubusercontent.com/Shauryac0/DownTownPlus/refs/heads/main/specialpiza.png" alt="Veggie Wrap">
+                    <div class="menu-item-content">
+                        <h3>Spicy Heaven Pizza</h3>
+                        <p>Onion, golden corn, red paprika and extra cheese.</p>
+                        <div class="price">₹200</div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="https://raw.githubusercontent.com/Shauryac0/DownTownPlus/refs/heads/main/coldcoffee.png" alt="Croissant">
+                    <div class="menu-item-content">
+                        <h3>Cold Coffee with Butter Scotch Ice Cream</h3>
+                        <p>Your Go-To food.</p>
+                        <div class="price">₹159</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Us</h2>
+                    <p>Down Town Plus is Unnao's premier cafe, offering a blend of traditional and modern flavors. Located in the heart of the city, we pride ourselves on using fresh, local ingredients to create an unforgettable experience. Whether you're grabbing a quick bite or relaxing with friends, our cozy atmosphere is perfect for any occasion.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://content.jdmagicbox.com/comp/unnao/z2/9999p5152.5152.220822133024.b6z2/catalogue/-ybm9615p9e.jpg?imwidth=395" alt="Cafe Interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Location</h3>
+                    <p><a href="https://maps.app.goo.gl/bbrzk7f6jGGtAJ5J6" target="_blank">U.D.A. Colony, Unnao</a></p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <h3>Phone</h3>
+                    <p>+91 87266 66185</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>[to be inserted]</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Order Online</h3>
+                    <p><a href="https://www.zomato.com/unnao/down-town-plus-unnao-locality-unnao/order" target="_blank">Zomato</a></p>
+		    <p><a href="https://www.swiggy.com/city/unnao/down-town-plus-geeta-puram-rest1251298" target="_blank">Swiggy</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Down Town Plus. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add more animations if needed
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('.menu-item');
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
